@@ -1,0 +1,179 @@
+﻿{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>SeasonShip - Portfolio</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+
+  <link rel="stylesheet" href="{% static 'home.css' %}">
+  <link rel="stylesheet" href="{% static 'portfolio.css' %}">
+</head>
+<body class="ss-body">
+<div class="ss-main-layout">
+  {% include "includes/navbar.html" %}
+  {% include "includes/messages.html" %}
+
+  <main class="portfolio-main">
+
+    <!-- Profile header -->
+    <section class="portfolio-profile-card">
+      <div class="profile-top">
+        <div class="profile-avatar-wrapper">
+          <div class="profile-avatar-circle">
+            {{ user_obj.first_name|default:user_obj.username|first|upper }}
+          </div>
+        </div>
+        <div class="profile-text">
+          <h1 class="profile-name">
+            {% if user_obj.first_name or user_obj.last_name %}
+              {{ user_obj.first_name }} {{ user_obj.last_name }}
+            {% else %}
+              {{ user_obj.username }}
+            {% endif %}
+          </h1>
+          <p class="profile-role">Computer Science Student</p>
+        </div>
+        <a href="{% url 'edit_profile' %}" class="btn-outline">Edit Profile</a>
+      </div>
+
+      <div class="profile-details">
+        <div class="profile-detail-row">
+          <span>Email</span>
+          <span>{{ user_obj.email }}</span>
+        </div>
+        <div class="profile-detail-row">
+          <span>Education</span>
+          <span>Stanford University</span>
+        </div>
+        <div class="profile-detail-row">
+          <span>Graduation</span>
+          <span>Class of 2025</span>
+        </div>
+      </div>
+
+      <div class="profile-skills">
+        <h3>Skills</h3>
+        <div class="skill-tags">
+          {% for s in skills %}
+            <span class="skill-pill">{{ s }}</span>
+          {% empty %}
+            <span class="skill-pill">Add skills from Edit Profile</span>
+          {% endfor %}
+        </div>
+      </div>
+    </section>
+
+    <!-- Completion + quick stats -->
+    <section class="portfolio-summary">
+      <div class="completion-card">
+        <h2 class="section-title-small">Profile Completion</h2>
+        <div class="completion-bar">
+          <div class="completion-fill"></div>
+        </div>
+        <p class="completion-percent">{{ profile_completion|default:0 }}% complete</p>
+        <ul class="completion-list">
+          <li class="completion-ok">Basic info added</li>
+          <li class="completion-ok">Skills listed</li>
+          <li class="completion-pending">Add resume</li>
+        </ul>
+      </div>
+
+      <div class="quickstats-card">
+        <h2 class="section-title-small">Quick Stats</h2>
+        <ul class="quickstats-list">
+          <li>
+            <span>Projects</span>
+            <span class="quickstats-value">{{ projects_count }}</span>
+          </li>
+          <li>
+            <span>Skills</span>
+            <span class="quickstats-value">{{ skills_count }}</span>
+          </li>
+          <li>
+            <span>Reviews</span>
+            <span class="quickstats-value">{{ reviews_count }}</span>
+          </li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- Projects header -->
+    <section class="portfolio-header-row">
+      <div>
+        <h2 class="portfolio-title">My Portfolio</h2>
+        <p class="portfolio-subtitle">
+          Showcase your work and achievements.
+        </p>
+      </div>
+      <button class="btn-primary">+ Add Project</button>
+    </section>
+
+    <!-- Project cards -->
+    <section class="portfolio-projects">
+      <article class="project-card">
+        <div class="project-cover project-cover-code">
+          <div class="project-cover-gradient"></div>
+          <div class="project-cover-text">
+            User Authentication System
+          </div>
+          <div class="project-cover-company">Google</div>
+        </div>
+
+        <div class="project-body">
+          <div class="project-role-row">
+            <span class="project-role">Backend Developer</span>
+            <span class="project-stars">Rating: 5/5</span>
+          </div>
+          <p class="project-dates">Jun 2024 - Aug 2024</p>
+          <p class="project-desc">
+            Built a secure OAuth2 authentication system handling 10M+ requests daily.
+          </p>
+          <div class="project-tags">
+            <span class="project-tag">Go</span>
+            <span class="project-tag">OAuth2</span>
+            <span class="project-tag">Redis</span>
+            <span class="project-tag">Kubernetes</span>
+          </div>
+        </div>
+
+        <div class="project-footer">
+          <button class="btn-ghost">Edit</button>
+        </div>
+      </article>
+
+      <article class="project-card">
+        <div class="project-cover project-cover-music">
+          <div class="project-cover-gradient"></div>
+          <div class="project-cover-text">
+            Music Recommendation Engine
+          </div>
+          <div class="project-cover-company">Spotify</div>
+        </div>
+
+        <div class="project-body">
+          <div class="project-role-row">
+            <span class="project-role">ML Engineer</span>
+            <span class="project-stars">Rating: 4/5</span>
+          </div>
+          <p class="project-dates">Jan 2024 - Apr 2024</p>
+          <p class="project-desc">
+            Developed collaborative filtering algorithms improving recommendations by 15%.
+          </p>
+          <div class="project-tags">
+            <span class="project-tag">Python</span>
+            <span class="project-tag">TensorFlow</span>
+            <span class="project-tag">Spark</span>
+            <span class="project-tag">AWS</span>
+          </div>
+        </div>
+
+        <div class="project-footer">
+          <button class="btn-ghost">Edit</button>
+        </div>
+      </article>
+    </section>
+  </main>
+</div>
+</body>
+</html>

@@ -1,0 +1,130 @@
+﻿{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>SeasonShip - Saved Internships</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+
+  <link rel="stylesheet" href="{% static 'home.css' %}">
+  <link rel="stylesheet" href="{% static 'saved.css' %}">
+</head>
+<body class="ss-body">
+<div class="ss-main-layout">
+  {% include "includes/navbar.html" %}
+  {% include "includes/messages.html" %}
+
+  <main class="saved-main">
+    <!-- Header text -->
+    <section class="saved-hero">
+      <p class="saved-count">
+        You have <strong>3</strong> saved internships
+      </p>
+    </section>
+
+    <!-- Saved cards -->
+    <section class="saved-cards">
+      <!-- Card 1 -->
+      <article class="saved-card">
+        <div class="saved-card-header">
+          <div class="saved-logo-pill">
+            G
+          </div>
+          <div class="saved-card-title">
+            <h2>Software Engineering Intern</h2>
+            <p>Google</p>
+          </div>
+          <button class="saved-bookmark">Save</button>
+        </div>
+
+        <div class="saved-tags-row">
+          <span class="saved-tag saved-tag-season">Summer</span>
+          <span class="saved-tag saved-tag-mode">Hybrid</span>
+        </div>
+
+        <p class="saved-desc">
+          Join our team to work on cutting-edge technology that impacts billions of users.
+          You'll collaborate with world-class engineers on real-world projects.
+        </p>
+
+        <div class="saved-meta-grid">
+          <div class="saved-meta-row">
+            <span>Location</span><span>Mountain View, CA</span>
+          </div>
+          <div class="saved-meta-row">
+            <span>Duration</span><span>12 weeks</span>
+          </div>
+          <div class="saved-meta-row">
+            <span>Stipend</span><span>$8,000/month</span>
+          </div>
+          <div class="saved-meta-row">
+            <span>Deadline</span><span>3/15/2025</span>
+          </div>
+        </div>
+
+        <div class="saved-skills">
+          <span class="skill-pill">Python</span>
+          <span class="skill-pill">Java</span>
+          <span class="skill-pill">C++</span>
+          <span class="skill-pill">Algorithms</span>
+        </div>
+
+        <div class="saved-footer">
+          <button class="saved-apply-btn">Apply Now</button>
+        </div>
+      </article>
+
+      <!-- Card 2 -->
+      <article class="saved-card">
+        <div class="saved-card-header">
+          <div class="saved-logo-pill">
+            N
+          </div>
+          <div class="saved-card-title">
+            <h2>Data Science Intern</h2>
+            <p>Netflix</p>
+          </div>
+          <button class="saved-bookmark">Save</button>
+        </div>
+
+        <div class="saved-tags-row">
+          <span class="saved-tag saved-tag-season">Fall</span>
+          <span class="saved-tag saved-tag-mode">Remote</span>
+        </div>
+
+        <p class="saved-desc">
+          Work on recommendation algorithms and data analysis projects that shape
+          entertainment for 200M+ subscribers.
+        </p>
+
+        <div class="saved-meta-grid">
+          <div class="saved-meta-row">
+            <span>Location</span><span>Los Gatos, CA</span>
+          </div>
+          <div class="saved-meta-row">
+            <span>Duration</span><span>16 weeks</span>
+          </div>
+          <div class="saved-meta-row">
+            <span>Stipend</span><span>$9,000/month</span>
+          </div>
+          <div class="saved-meta-row">
+            <span>Deadline</span><span>4/1/2025</span>
+          </div>
+        </div>
+
+        <div class="saved-skills">
+          <span class="skill-pill">Python</span>
+          <span class="skill-pill">TensorFlow</span>
+          <span class="skill-pill">SQL</span>
+          <span class="skill-pill">Statistics</span>
+        </div>
+
+        <div class="saved-footer">
+          <button class="saved-apply-btn">Apply Now</button>
+        </div>
+      </article>
+    </section>
+  </main>
+</div>
+</body>
+</html>

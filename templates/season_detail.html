@@ -1,0 +1,76 @@
+﻿{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>SeasonShip - {{ season.name }} Companies</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+
+  <link rel="stylesheet" href="{% static 'home.css' %}">
+  <link rel="stylesheet" href="{% static 'seasons.css' %}">
+</head>
+<body class="ss-body">
+<div class="ss-main-layout">
+
+  <!-- Navbar -->
+  <header class="ss-navbar">
+    <div class="ss-nav-left">
+      <div class="ss-logo-icon"><img src="{% static 'seasonship-logo.svg' %}" alt="SeasonShip logo" class="ss-logo-mark"></div>
+      <span class="ss-logo-text">SeasonShip</span>
+    </div>
+
+    <nav class="ss-nav-links">
+      <a class="ss-nav-link" href="{% url 'home' %}">Home</a>
+      <a class="ss-nav-link" href="{% url 'internships' %}">Internships</a>
+      <a class="ss-nav-link" href="{% url 'reviews' %}">Reviews</a>
+      <a class="ss-nav-link ss-nav-link-active" href="{% url 'seasons' %}">Seasons</a>
+      <a class="ss-nav-link" href="{% url 'portfolio' %}">Portfolio</a>
+      <a class="ss-nav-link" href="{% url 'saved' %}">Saved</a>
+    </nav>
+
+    <div class="ss-nav-right">
+      <a href="{% url 'logout' %}" class="ss-nav-link">Logout</a>
+    </div>
+  </header>
+
+  <main class="seasons-main">
+    <!-- Hero -->
+    <section class="seasons-hero">
+      <h1 class="seasons-title">{{ season.name }} Hiring Companies</h1>
+      <p class="seasons-subtitle">
+        {% if season.is_prediction %}
+        No exact internships are posted for {{ season.name }} yet, so these are companies most likely to post based on past {{ season.season_label|lower }} hiring.
+        {% else %}
+        Companies currently posting internships during {{ season.name }}.
+        {% endif %}
+      </p>
+      <p class="seasons-date">{{ season.internship_count }} internship{{ season.internship_count|pluralize }} currently listed for this season.</p>
+
+      <div class="companies-grid">
+        {% for company in companies %}
+        <div class="company-card">
+          <div class="company-header">
+            <h3 class="company-name">{{ company.name }}</h3>
+            {% if company.location %}
+            <span class="company-location">{{ company.location }}</span>
+            {% endif %}
+          </div>
+          {% if company.description %}
+          <p class="company-description">{{ company.description }}</p>
+          {% endif %}
+          {% if company.website %}
+          <a href="{{ company.website }}" target="_blank" class="company-website">Visit Website</a>
+          {% endif %}
+          <div class="company-stats">
+            <span class="stat">{{ company.season_internship_count }} internship{{ company.season_internship_count|pluralize }}{% if season.is_prediction %} in similar seasons{% else %} in {{ season.name }}{% endif %}</span>
+          </div>
+        </div>
+        {% empty %}
+        <p>No companies hiring in this season yet.</p>
+        {% endfor %}
+      </div>
+    </section>
+  </main>
+</div>
+</body>
+</html>
